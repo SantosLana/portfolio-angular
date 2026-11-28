@@ -1,36 +1,53 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import API from './api.js';
 
 function Catalogo() {
-    const [listaTecnologias, atualizarLista] = useState([]);
+    const [tecnologias, setTecnologias] = useState([]);
+    const [carregando, setCarregando] = useState(true);
+    const [erro, setErro] = useState('');
 
     useEffect(() => {
-        const carregarDados = async () => {
+        async function buscarTecnologias() {
             try {
-                const resultado = await fetch(`${API}/api/tecnologias`);
-                const tecnologiasRecebidas = await resultado.json();
+                const resposta = await fetch(API + '/api/tecnologias');
 
-                atualizarLista(tecnologiasRecebidas);
-            } catch (erro) {
-                console.error('Não foi possível carregar as tecnologias:', erro);
+                if (!resposta.ok) {
+                    throw new Error('Erro HTTP ' + resposta.status);
+                }
+
+                const dados = await resposta.json();
+                setTecnologias(dados);
+            } catch (falha) {
+                setErro('Não foi possível carregar as tecnologias: ' + falha.message);
+            } finally {
+                setCarregando(false);
             }
-        };
+        }
 
-        carregarDados();
+        buscarTecnologias();
     }, []);
 
     return (
         <section className="catalogo">
-            <h2>Tecnologias disponíveis</h2>
+            <h2>Catálogo de tecnologias</h2>
 
-            <ul>
-                {listaTecnologias.map((tecnologia) => (
-                    <li key={tecnologia.id}>
-                        <strong>{tecnologia.nome}</strong>
-                        <span> - {tecnologia.categoria}</span>
-                    </li>
-                ))}
-            </ul>
+            {carregando && <p>Carregando tecnologias...</p>}
+
+            {erro && <p className="erro">{erro}</p>}
+
+            {!carregando && !erro && tecnologias.length === 0 && (
+                <p>Nenhuma tecnologia cadastrada ainda.</p>
+            )}
+
+            {!carregando && !erro && tecnologias.length > 0 && (
+                <ul>
+                    {tecnologias.map((tecnologia) => (
+                        <li key={tecnologia.id}>
+                            {tecnologia.nome} · {tecnologia.categoria}
+                        </li>
+                    ))}
+                </ul>
+            )}
         </section>
     );
 }

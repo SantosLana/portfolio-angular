@@ -1,35 +1,86 @@
-import { useState } from 'react';
+
+import { useEffect, useState } from 'react';
 import API from './api.js';
 
-function NovoProjeto({ token }) {
+// NovoProjeto: formulário usado para cadastrar ou editar projetos.
+function NovoProjeto({ token, projetoEditando, Salvar, Expirar, Cancelar }) {
     const [nome, setNome] = useState('');
     const [descricao, setDescricao] = useState('');
     const [tecnologias, setTecnologias] = useState('');
+    const [ano, setAno] = useState('');
+    const [linkGithub, setLinkGithub] = useState('');
     const [aviso, setAviso] = useState('');
     const [erro, setErro] = useState('');
 
+    // Quando um projeto é selecionado, seus dados aparecem no formulário.
+    useEffect(() => {
+        if (projetoEditando) {
+            setNome(projetoEditando.nome ?? '');
+            setDescricao(projetoEditando.descricao ?? '');
+            setTecnologias(projetoEditando.tecnologias ?? '');
+            setAno(projetoEditando.ano ?? '');
+            setLinkGithub(projetoEditando.link_github ?? '');
+            setAviso('');
+            setErro('');
+        } else {
+            setNome('');
+            setDescricao('');
+            setTecnologias('');
+            setAno('');
+            setLinkGithub('');
+            setAviso('');
+            setErro('');
+        }
+    }, [projetoEditando]);
+
+    // Salva um projeto novo ou envia as alterações de um projeto existente.
     async function salvar(e) {
         e.preventDefault();
         setAviso('');
         setErro('');
 
+        const editando = Boolean(projetoEditando);
+
+        const projeto = {
+            nome,
+            descricao,
+            tecnologias,
+            ano: Number(ano),
+            link_github: linkGithub,
+        };
+
+        const endereco = editando
+            ? API + '/api/projetos/' + projetoEditando.id
+            : API + '/api/projetos';
+
         try {
-            const resposta = await fetch(API + '/api/projetos', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token, },
-                body: JSON.stringify({ nome: nome, descricao: descricao, tecnologias: tecnologias }),
+            const resposta = await fetch(endereco, {
+                method: editando ? 'PUT' : 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + token,
+                },
+                body: JSON.stringify(projeto),
             });
 
-            const dados = await resposta.json();
+            const dados = await resposta.json().catch(() => ({}));
 
-            if (!resposta.ok) {
-                throw new Error(dados.erro);
+            if (resposta.status === 401) {
+                Expirar();
+                return;
             }
 
-            setAviso('Projeto ' + dados.id + ' cadastrado.');
-            setNome('');
-            setDescricao('');
-            setTecnologias('');
+            if (!resposta.ok) {
+                throw new Error(dados.erro || 'Erro HTTP ' + resposta.status);
+            }
+
+            if (editando) {
+                setAviso('Projeto atualizado com sucesso.');
+                Salvar({ ...projeto, id: projetoEditando.id }, true);
+            } else {
+                setAviso('Projeto ' + dados.id + ' cadastrado.');
+                Salvar({ ...projeto, id: dados.id }, false);
+            }
         } catch (falha) {
             setErro('Não deu para salvar: ' + falha.message);
         }
@@ -37,15 +88,16 @@ function NovoProjeto({ token }) {
 
     return (
         <form onSubmit={salvar}>
-            <h3>Novo projeto</h3>
+            <h3>{projetoEditando ? 'Editar projeto' : 'Novo projeto'}</h3>
 
             <label>
                 Nome
                 <input
                     name="nome"
                     value={nome}
-                    onChange={(e) => setNome(e.target.value)} 
-                    />
+                    onChange={(e) => setNome(e.target.value)}
+                    required
+                />
             </label>
 
             <label>
@@ -53,8 +105,8 @@ function NovoProjeto({ token }) {
                 <textarea
                     name="descricao"
                     value={descricao}
-                    onChange={(e) => setDescricao(e.target.value)} 
-                    />
+                    onChange={(e) => setDescricao(e.target.value)}
+                />
             </label>
 
             <label>
@@ -66,7 +118,35 @@ function NovoProjeto({ token }) {
                 />
             </label>
 
-            <button type="submit">Salvar</button>
+            <label>
+                Ano
+                <input
+                    name="ano"
+                    type="number"
+                    value={ano}
+                    onChange={(e) => setAno(e.target.value)}
+                />
+            </label>
+
+            <label>
+                Link do GitHub
+                <input
+                    name="linkGithub"
+                    type="url"
+                    value={linkGithub}
+                    onChange={(e) => setLinkGithub(e.target.value)}
+                />
+            </label>
+
+            <button type="submit">
+                {projetoEditando ? 'Salvar alterações' : 'Cadastrar projeto'}
+            </button>
+
+            {projetoEditando && (
+                <button type="button" onClick={Cancelar}>
+                    Cancelar edição
+                </button>
+            )}
 
             {aviso && <p className="aviso">{aviso}</p>}
             {erro && <p className="erro">{erro}</p>}

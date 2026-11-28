@@ -729,3 +729,38 @@ Para entrar, o usuário precisa existir no banco (Aula 24):
 
     cd api-node
     node criar-usuario.js email senha
+
+### Organização das telas e requisições:
+
+Tela                 Requisição à API          Precisa de token
+Gestão: carregar    GET /api/projetos/todos          Sim
+projetos         
+Gestão: cadastrar   POST /api/projetos               Sim
+projeto
+Gestão: excluir     DELETE /api/projetos/:id         Sim
+projeto
+Portfólio            GET /api/projetos                Não
+Catálogo             GET /api/tecnologias             Não
+Gestão - login       POST /api/login                  Não
+
+O que ainda precisa ser implementado no front-end
+
+- No momento, a aplicação React ainda não oferece a opção de modificar projetos cadastrados. Apesar disso, a API já disponibiliza a rota PUT /api/projetos/:id para realizar atualizações.
+
+- O formulário de contato ainda não está integrado ao banco de dados. Por enquanto, as informações preenchidas são utilizadas apenas na própria interface, sem serem armazenadas no servidor.
+
+## Segurança da área de gestão
+
+Ocultar o endereço `/gestao` ou restringir sua visualização no React não impede que alguém faça requisições diretamente à API.
+Quem garante a proteção das informações é o servidor Node, responsável por conferir os tokens JWT nas rotas restritas.
+Caso o token esteja ausente, inválido ou expirado, a API bloqueia a operação e retorna o código HTTP 401.
+Dessa forma, a segurança dos dados é garantida pela validação no servidor, e não somente pelos controles da interface.
+
+## Testes realizados na Aula 28
+
+- Login realizado com sucesso e token armazenado no navegador.
+- Cadastro e exclusão de projetos testados.
+- Edição de projetos com atualização da lista sem recarregar a página.
+- Cancelamento da edição sem salvar as alterações.
+- Token inválido testado: a sessão é encerrada e o usuário retorna ao login com um aviso.
+- Lista vazia testada: a interface apresenta a mensagem correspondente.
