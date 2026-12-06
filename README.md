@@ -767,7 +767,7 @@ Dessa forma, a segurança dos dados é garantida pela validação no servidor, e
 
 ### Aula 29: Publicando o Portfólio
 
-Site: https://SantosLana.github.io/2026-DWII-portfolio-angular/
+Site: https://SantosLana.github.io/portfolio-angular/
 
 A versão online do Portfólio está disponível pelo GitHub Pages, que utiliza os arquivos armazenados na pasta `docs/` do repositório. O front-end pode ser acessado mesmo com o Codespace desligado, mas a API e o banco de dados dependem dele para funcionar. Assim, se o ambiente estiver parado, os projetos não serão carregados.
 
