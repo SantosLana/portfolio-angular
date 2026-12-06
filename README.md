@@ -764,3 +764,22 @@ Dessa forma, a segurança dos dados é garantida pela validação no servidor, e
 - Cancelamento da edição sem salvar as alterações.
 - Token inválido testado: a sessão é encerrada e o usuário retorna ao login com um aviso.
 - Lista vazia testada: a interface apresenta a mensagem correspondente.
+
+### Aula 29: Publicando o Portfólio
+
+Site: https://SantosLana.github.io/2026-DWII-portfolio-angular/
+
+A versão online do Portfólio está disponível pelo GitHub Pages, que utiliza os arquivos armazenados na pasta `docs/` do repositório. O front-end pode ser acessado mesmo com o Codespace desligado, mas a API e o banco de dados dependem dele para funcionar. Assim, se o ambiente estiver parado, os projetos não serão carregados.
+
+Sempre que houver alguma alteração no front-end e for necessário atualizar o site, utilize os comandos abaixo:
+
+```bash
+cd portfolio-react
+npm run publicar
+cd ..
+git add docs portfolio-react
+git commit -m "Publica o Portfolio"
+git push
+```
+
+Para que o site consiga buscar e mostrar os projetos corretamente, é preciso iniciar o Codespace, executar o banco de dados e a API e deixar a porta 3000 com acesso público (Public). Essa permissão precisa ser configurada novamente sempre que o Codespace for reiniciado, pois retorna ao modo Private.
