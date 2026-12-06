@@ -1,21 +1,152 @@
-/* Portfolio em React - estilos globais (Aula 25). Um arquivo só; a Aula 30 cuida do acabamento. */
-* { box-sizing: border-box; }
-body { margin: 0; font-family: Arial, sans-serif; background-color: #f4f6fa; color: #1f2937; }
-header { background-color: #3b579d; color: #ffffff; padding: 12px 24px; display: flex; align-items: center; }
-header h1 { margin: 0; font-size: 20px; flex: 1; }
-nav a { color: #ffffff; margin-left: 16px; text-decoration: none; }
-nav a:hover { text-decoration: underline; }
-main { max-width: 900px; margin: 24px auto; padding: 0 16px; }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-.card { background-color: #ffffff; border: 1px solid #d9dee8; border-radius: 12px; padding: 16px; }
-.card h3 { margin: 0 0 4px; }
-.card .meta { margin: 0 0 8px; color: #6b7280; font-size: 14px; }
-.card a { color: #3b579d; font-weight: bold; }
-footer { text-align: center; color: #6b7280; padding: 24px; font-size: 14px; }
-.contato { margin-top: 32px; }
-label { display: block; margin: 0 0 12px; font-weight: bold; }
-input, textarea { display: block; width: 100%; margin-top: 4px; padding: 8px; border: 1px solid #d9dee8; border-radius: 8px; font: inherit; }
-button {background-color: #3b579d; color: #ffffff; border: 0; border-radius: 8px; padding: 10px 20px; font: inherit; cursor: pointer; }
-.aviso { color: #2e7d32; font-weight: bold; }
-.erro { color: #b91c1c; font-weight: bold; }
-.catalogo { margin-top: 32px; }
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #fff5f8;
+    color: #59404a;
+}
+
+header {
+    background-color: #d96c96;
+    color: #ffffff;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 20px;
+    flex: 1;
+}
+
+nav a {
+    color: #ffffff;
+    margin-left: 16px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+    color: #ffe4ec;
+}
+
+main {
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    background-color: #ffffff;
+    border: 1px solid #f3c6d7;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 4px 10px rgba(217, 108, 150, 0.10);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 14px rgba(217, 108, 150, 0.18);
+}
+
+.card h3 {
+    margin: 0 0 4px;
+    color: #c25580;
+}
+
+.card .meta {
+    margin: 0 0 8px;
+    color: #987b89;
+    font-size: 14px;
+}
+
+.card a {
+    color: #c25580;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.card a:hover {
+    color: #e17ba5;
+    text-decoration: underline;
+}
+
+footer {
+    text-align: center;
+    color: #987b89;
+    padding: 24px;
+    font-size: 14px;
+}
+
+.contato {
+    margin-top: 32px;
+}
+
+label {
+    display: block;
+    margin: 0 0 12px;
+    font-weight: bold;
+    color: #c25580;
+}
+
+input, textarea {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    padding: 10px;
+    border: 1px solid #f3c6d7;
+    border-radius: 10px;
+    font: inherit;
+    background-color: #fffafd;
+    color: #59404a;
+    outline: none;
+}
+
+input:focus, textarea:focus {
+    border-color: #d96c96;
+    box-shadow: 0 0 5px rgba(217, 108, 150, 0.25);
+}
+
+button {
+    background-color: #d96c96;
+    color: #ffffff;
+    border: 0;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background-color: #c25580;
+    transform: scale(1.03);
+}
+
+.aviso {
+    color: #388e64;
+    font-weight: bold;
+}
+
+.erro {
+    color: #c03952;
+    font-weight: bold;
+}
+
+.catalogo {
+    margin-top: 32px;
+}
