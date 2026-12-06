@@ -13,6 +13,14 @@ function Gestao() {
     const [avisoLogin, setAvisoLogin] = useState('');
     const [projetoEditando, setProjetoEditando] = useState(null);
 
+        function falhaMessage(falha) {
+        if (falha instanceof TypeError) {
+            return 'Não foi possível conectar à API. Verifique o servidor e tente novamente.';
+        }
+
+        return falha.message;
+    }
+
     // Remove o token e retorna a pessoa para o login.
     function expirarSessao() {
         localStorage.removeItem('token');
@@ -22,6 +30,7 @@ function Gestao() {
         setErro('');
         setAvisoLogin('Sua sessão expirou. Faça login novamente.');
     }
+
 
     // Envia o email e a senha para a API.
     async function entrar(e) {
@@ -48,7 +57,7 @@ function Gestao() {
             setAvisoLogin('');
             setSenha('');
         } catch (falha) {
-            setErro('Não deu para entrar: ' + falha.message);
+            setErro('Não deu para entrar: ' + falhaMessage(falha));
         }
     }
 
@@ -83,7 +92,7 @@ function Gestao() {
 
                 setProjetos(dados);
             } catch (falha) {
-                setErro('Não foi possível carregar os projetos: ' + falha.message);
+                setErro('Não foi possível carregar os projetos: ' + falhaMessage(falha));
             } finally {
                 setCarregando(false);
             }
@@ -131,7 +140,7 @@ function Gestao() {
                 setProjetoEditando(null);
             }
         } catch (falha) {
-            setErro('Não foi possível excluir o projeto: ' + falha.message);
+            setErro('Não foi possível excluir o projeto: ' + falhaMessage(falha));
         }
     }
 

@@ -1,3 +1,3 @@
-const API = 'https://humble-potato-97vx57v4rggp3jwv-3000.app.github.dev';
+const API = import.meta.env.VITE_API_URL;
 
 export default API;

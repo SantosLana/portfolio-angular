@@ -17,8 +17,22 @@ function Catalogo() {
 
                 const dados = await resposta.json();
                 setTecnologias(dados);
-            } catch (falha) {
-                setErro('Não foi possível carregar as tecnologias: ' + falha.message);
+            } catch {
+                try {
+                    const respostaLocal = await fetch(
+                        import.meta.env.BASE_URL + 'tecnologias.json'
+                    );
+
+                    if (!respostaLocal.ok) {
+                        throw new Error('Não foi possível carregar a cópia local.');
+                    }
+
+                    const dadosLocais = await respostaLocal.json();
+                    setTecnologias(dadosLocais);
+                    setErro('A API está indisponível. Exibindo uma cópia local das tecnologias.');
+                } catch {
+                    setErro('Não foi possível carregar as tecnologias.');
+                }
             } finally {
                 setCarregando(false);
             }
@@ -39,7 +53,7 @@ function Catalogo() {
                 <p>Nenhuma tecnologia cadastrada ainda.</p>
             )}
 
-            {!carregando && !erro && tecnologias.length > 0 && (
+            {!carregando && tecnologias.length > 0 && (
                 <ul>
                     {tecnologias.map((tecnologia) => (
                         <li key={tecnologia.id}>

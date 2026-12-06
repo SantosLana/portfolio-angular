@@ -82,8 +82,12 @@ function NovoProjeto({ token, projetoEditando, Salvar, Expirar, Cancelar }) {
                 Salvar({ ...projeto, id: dados.id }, false);
             }
         } catch (falha) {
-            setErro('Não deu para salvar: ' + falha.message);
-        }
+    if (falha instanceof TypeError) {
+        setErro('Não foi possível conectar à API. Verifique o servidor e tente novamente.');
+    } else {
+        setErro('Não deu para salvar: ' + falha.message);
+    }
+}
     }
 
     return (

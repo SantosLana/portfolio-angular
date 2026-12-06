@@ -783,3 +783,23 @@ git push
 ```
 
 Para que o site consiga buscar e mostrar os projetos corretamente, é preciso iniciar o Codespace, executar o banco de dados e a API e deixar a porta 3000 com acesso público (Public). Essa permissão precisa ser configurada novamente sempre que o Codespace for reiniciado, pois retorna ao modo Private.
+
+### Comportamento do Portfólio conforme a disponibilidade da API
+
+| Recurso              |                 API online                              |                 API offline                        |
+|                      |                                                         |                                                    |
+| Página inicial       | Busca os projetos diretamente na API.                   | Utiliza os projetos salvos em `public/projetos.json`. |
+| Aviso ao visitante   | Exibe normalmente os projetos.                          | Informa que a API está indisponível e que está usando dados locais. |
+| Catálogo             | Consulta as tecnologias cadastradas na API.             | Não consegue atualizar ou exibir as tecnologias da API. |
+| Login da gestão      | Envia os dados de acesso para a API e recebe o token.   | Não consegue autenticar o usuário.                 |
+| Cadastro de projetos | Envia os dados para serem salvos no banco.              | Não consegue cadastrar projetos.                   |
+| Edição e exclusão    | Realiza as operações por meio da API, com autenticação. | Não consegue realizar alterações nos projetos.     |
+
+A cópia local garante que a página inicial continue apresentando os projetos mesmo quando a API estiver indisponível. Já as operações que dependem do banco de dados precisam que a API esteja funcionando.
+
+### Funcionamento e atualização do portfólio
+
+As informações dos projetos são obtidas diretamente da API, por isso novos cadastros ficam disponíveis no site sem precisar gerar uma nova publicação.
+Quando a API não está acessível, o portfólio utiliza os dados armazenados localmente para continuar exibindo os projetos.
+Já as mudanças no visual, como cores, fontes e estilos CSS, precisam ser publicadas novamente para aparecer no site.
+Para aplicar essas alterações, é necessário executar o comando `npm run publicar` e atualizar os arquivos no GitHub.
