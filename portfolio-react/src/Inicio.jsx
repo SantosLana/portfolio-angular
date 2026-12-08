@@ -49,18 +49,22 @@ async function buscarProjetos() {
         <h2>Projetos</h2>
         {carregando && <p>Carregando projetos...</p>}
         {erro && <p className="erro">{erro}</p>}
-        <div className="cards">
-          {projetos.map((p) => (
-            <CardProjeto
-              key={p.id}
-              nome={p.nome}
-              descricao={p.descricao}
-              tecnologias={p.tecnologias}
-              link_github={p.link_github}
-              ano={p.ano}
-            />
-          ))}
-        </div>
+        {!carregando && !erro && projetos.length === 0 && (
+    <p>Nenhum projeto cadastrado no momento.</p>
+)}
+
+      <div className="cards">
+        {projetos.map((p) => (
+      <CardProjeto
+          key={p.id}
+          nome={p.nome}
+          descricao={p.descricao}
+          tecnologias={p.tecnologias}
+          link_github={p.link_github}
+          ano={p.ano}
+    />
+  ))}
+</div>
         <Catalogo />
         <Contato />
     </>

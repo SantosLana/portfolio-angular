@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import API from './api.js';
 
 // NovoProjeto: formulário usado para cadastrar ou editar projetos.
-function NovoProjeto({ token, projetoEditando, Salvar, Expirar, Cancelar }) {
+function NovoProjeto({ token, projetoEditando, aoSalvar, aoExpirar, aoCancelar }) {
     const [nome, setNome] = useState('');
     const [descricao, setDescricao] = useState('');
     const [tecnologias, setTecnologias] = useState('');
@@ -66,7 +66,7 @@ function NovoProjeto({ token, projetoEditando, Salvar, Expirar, Cancelar }) {
             const dados = await resposta.json().catch(() => ({}));
 
             if (resposta.status === 401) {
-                Expirar();
+                aoExpirar();
                 return;
             }
 
@@ -76,10 +76,10 @@ function NovoProjeto({ token, projetoEditando, Salvar, Expirar, Cancelar }) {
 
             if (editando) {
                 setAviso('Projeto atualizado com sucesso.');
-                Salvar({ ...projeto, id: projetoEditando.id }, true);
+                aoSalvar({ ...projeto, id: projetoEditando.id }, true);
             } else {
                 setAviso('Projeto ' + dados.id + ' cadastrado.');
-                Salvar({ ...projeto, id: dados.id }, false);
+                aoSalvar({ ...projeto, id: dados.id }, false);
             }
         } catch (falha) {
     if (falha instanceof TypeError) {
@@ -147,7 +147,7 @@ function NovoProjeto({ token, projetoEditando, Salvar, Expirar, Cancelar }) {
             </button>
 
             {projetoEditando && (
-                <button type="button" onClick={Cancelar}>
+                <button type="button" onClick={aoCancelar}>
                     Cancelar edição
                 </button>
             )}

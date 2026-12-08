@@ -563,7 +563,7 @@ Quem escreve precisa de um token. Antes do primeiro uso, crie a tabela:
 sudo mariadb dwii_db < sql/usuarios.sql
 cd api-node
 npm install
-node criar-usuario.js dono@portfolio.dev portfolio2026
+node criar-usuario.js SEU_EMAIL SUA_SENHA
 
 ## Configurei o token para expirar após uma hora, buscando reduzir o tempo em que ele poderia ser utilizado indevidamente, sem tornar necessário fazer login novamente com muita frequência.
 
@@ -587,7 +587,7 @@ Login e escrita com o token:
 
 ## Login com credenciais válidas
 
-curl -i -X POST http://localhost:3000/api/login -H "Content-Type: application/json" -d '{"email":"20241ctb0100039@estudantes.ifpr.edu.br","senha":"portfolio2026"}'
+curl -i -X POST http://localhost:3000/api/login -H "Content-Type: application/json" -d '{"email":"SEU_EMAIL","senha":"SUA_SENHA"}'
 HTTP/1.1 200 OK
 X-Powered-By: Express
 Access-Control-Allow-Origin: *
@@ -691,15 +691,40 @@ Keep-Alive: timeout=5
 
 {"id":26,"nome":"Projeto com tranca (editado)","descricao":"","tecnologias":"","link_github":"","ano":2026,"status":"publicado"}
 
-### Aula 25: o Portfolio em React
+### Aula 25: o Portfólio em React
 
-O front novo nasce em `portfolio-react/` (Vite + React), ao lado do Angular. Para rodar:
+O front-end foi desenvolvido em `portfolio-react/`, utilizando Vite e React.
 
+Para executar o projeto:
+
+1. Acesse a pasta do React:
+
+```bash
 cd portfolio-react
-npm install
-npm run dev
+```
 
-A tela abre na porta 5173. Por enquanto os projetos são fixos no `src/App.jsx`; a Aula 27 os traz da API
+2. Instale as dependências:
+
+```bash
+npm install
+```
+
+3. Crie o arquivo `.env` dentro de `portfolio-react/` e configure o endereço da API:
+
+```env
+VITE_API_URL=https://SEU-CODESPACE-3000.app.github.dev
+```
+
+
+4. Inicie o front-end:
+
+```bash
+npm run dev
+```
+
+A aplicação estará disponível na porta 5173.
+
+**Importante:** o arquivo `.env` não deve ser enviado ao GitHub, pois está incluído no `.gitignore`. Caso altere sua configuração, reinicie o servidor Vite.
 
 ### Aula 26: estado, lista e formulario
 
@@ -793,7 +818,7 @@ Para que o site consiga buscar e mostrar os projetos corretamente, é preciso in
 | Catálogo             | Consulta as tecnologias cadastradas na API.             | Não consegue atualizar ou exibir as tecnologias da API. |
 | Login da gestão      | Envia os dados de acesso para a API e recebe o token.   | Não consegue autenticar o usuário.                 |
 | Cadastro de projetos | Envia os dados para serem salvos no banco.              | Não consegue cadastrar projetos.                   |
-| Edição e exclusão    | Realiza as operações por meio da API, com autenticação. | Não consegue realizar alterações nos projetos.     |
+| Edição e exclusão | Permite editar e excluir projetos por meio da API, com autenticação. | Não permite editar ou excluir projetos sem conexão com a API. |
 
 A cópia local garante que a página inicial continue apresentando os projetos mesmo quando a API estiver indisponível. Já as operações que dependem do banco de dados precisam que a API esteja funcionando.
 
